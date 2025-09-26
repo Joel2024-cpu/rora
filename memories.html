@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenangan Kita — [Nama Pacar]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; font-family:'Segoe UI',sans-serif;
+      background:url("IMG/r7.jpg") center/cover no-repeat; /* ganti foto */
+      color:white; position:relative; min-height:100vh;
+    }
+    body::before {
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5);
+    }
+    nav {
+      display:flex; justify-content:center; gap:20px;
+      padding:15px; background:rgba(0,0,0,0.6); position:relative; z-index:1;
+    }
+    nav a { color:#a99296; text-decoration:none; font-weight:bold; }
+    section { max-width:1000px; margin:40px auto; padding:20px; position:relative; z-index:1; }
+    h2 { text-align:center; font-family:'Dancing Script',cursive; color:#cec3c5; font-size:2rem; }
+    .memories { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:20px; }
+    .memory { background:rgba(255,255,255,0.15); border-radius:12px; overflow:hidden; backdrop-filter:blur(6px); }
+    .memory img { width:100%; height:200px; object-fit:cover; }
+    .memory p { padding:12px; color:#fff; }
+    .heart { position:fixed; top:-10px; font-size:20px; color:rgb(172, 147, 151); animation:fall linear forwards; z-index:0; }
+    @keyframes fall { to{transform:translateY(110vh); opacity:0;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">Tentangmu</a>
+    <a href="message.html">Pesan Spesial</a>
+  </nav>
+
+  <section>
+    <h2>Kenangan Kita</h2>
+    <div class="memories">
+      <div class="memory">
+        <img src="IMG/r6.jpg" alt="Jalan bareng">
+        <p>Hari ketika kita jalan berdua, semuanya terasa sempurna.</p>
+      </div>
+      <div class="memory">
+        <img src="IMG/r4.jpg" alt="Makan bareng">
+        <p>Makan sederhana jadi terasa istimewa saat bersamamu.</p>
+      </div>
+      <div class="memory">
+        <img src="IMG/r5.jpg" alt="Di Rumahmu">
+        <p>Momen anniversary yang penuh cinta dan tawa. 💕</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(2+Math.random()*3)+"s";
+      heart.textContent="💖";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    }
+    setInterval(createHeart,500);
+  </script>
+</body>
+</html>

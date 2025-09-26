@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Spesial — [Nama Pacar]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; font-family:'Segoe UI',sans-serif;
+      background:url("IMG/r8.jpg") center/cover no-repeat; /* ganti foto */
+      color:white; position:relative; min-height:100vh;
+    }
+    body::before {
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5);
+    }
+    nav {
+      display:flex; justify-content:center; gap:20px;
+      padding:15px; background:rgba(0,0,0,0.6); position:relative; z-index:1;
+    }
+    nav a { color:#aba0a2; text-decoration:none; font-weight:bold; }
+    section {
+      max-width:700px; margin:80px auto; padding:30px;
+      background:rgba(255,255,255,0.15); border-radius:12px;
+      backdrop-filter:blur(6px); text-align:center;
+      position:relative; z-index:1;
+    }
+    h2 { font-family:'Dancing Script',cursive; color:#ada5a7; font-size:2rem; }
+    #typing { font-size:1.1rem; color:#fff; }
+    .heart { position:fixed; top:-10px; font-size:20px; color:pink; animation:fall linear forwards; z-index:0; }
+    @keyframes fall { to{transform:translateY(110vh); opacity:0;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">Tentangmu</a>
+    <a href="memories.html">Kenangan Kita</a>
+  </nav>
+
+  <section>
+    <h2>Pesan Spesial</h2>
+    <p id="typing"></p>
+  </section>
+
+  <script>
+    const text = "Terima kasih sudah selalu ada untukku. Aku bersyukur pernah bisa memilikimu. Semoga cerita kita selalu abadi, hingga selamanya. ❤️";
+    let i=0;
+    function typeWriter(){
+      if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++; setTimeout(typeWriter,60);
+      }
+    }
+    typeWriter();
+
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(2+Math.random()*3)+"s";
+      heart.textContent="💖";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    }
+    setInterval(createHeart,500);
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentangmu — [Nama Pacar]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; font-family:'Segoe UI',sans-serif;
+      background:url("IMG/r2.jpg") center/cover no-repeat; /* ganti foto */
+      color:white; position:relative; min-height:100vh;
+    }
+    body::before {
+      content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5);
+    }
+    nav {
+      display:flex; justify-content:center; gap:20px;
+      padding:15px; background:rgba(0,0,0,0.6); position:relative; z-index:1;
+    }
+    nav a { color:#b2999d; text-decoration:none; font-weight:bold; }
+    section {
+      max-width:800px; margin:60px auto; padding:30px;
+      background:rgba(255,255,255,0.15); border-radius:12px; text-align:center;
+      backdrop-filter:blur(6px); position:relative; z-index:1;
+    }
+    h2 { font-family:'Dancing Script',cursive; font-size:2rem; color:#c2b1b3; margin-bottom:15px; }
+    .heart { position:fixed; top:-10px; font-size:20px; color:rgb(113, 112, 113); animation:fall linear forwards; z-index:0; }
+    @keyframes fall { to{transform:translateY(110vh); opacity:0;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="memories.html">Kenangan Kita</a>
+    <a href="message.html">Pesan Spesial</a>
+  </nav>
+
+  <section>
+    <h2>Tentangmu</h2>
+    <p>Kamu adalah orang yang selalu membuat hari-hariku berwarna. Dengan senyummu, dunia terasa lebih indah.</p>
+    <p>Sederhana saja: kamu adalah alasan aku bahagia setiap hari. 💖</p>
+  </section>
+
+  <script>
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(2+Math.random()*3)+"s";
+      heart.textContent="💖";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    }
+    setInterval(createHeart,500);
+  </script>
+</body>
+</html>
